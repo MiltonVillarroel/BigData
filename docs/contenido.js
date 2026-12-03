@@ -1,7 +1,8 @@
 (function () {
   "use strict";
   const repo = "https://github.com/MiltonVillarroel/BigData";
-  const origin = repo + "/blob/main/Plataforma-Seguridad/";
+  const origin = repo + "/blob/main/";
+  const localFiles = window.location.protocol === "file:";
   const local = "http://127.0.0.1:18088";
   const h = value => String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -9,6 +10,8 @@
   const url = (href, label, className = "") =>
     `<a${className ? ` class="${h(className)}"` : ""} href="${h(href)}" target="_blank" rel="noopener">${h(label)} <span aria-hidden="true">↗</span></a>`;
   const file = (path, label = path) => url(origin + path, label);
+  const guide = (className = "") => url(localFiles ? "../MANUAL.md" : origin + "MANUAL.md", "Guía de implementación", className);
+  const privateFile = (name, label) => localFiles ? url("../../Accesos-privados/" + name, label) : h(label);
   const code = (label, text) => `<figure class="terminal"><div class="terminal-head"><strong>${h(label)}</strong><button class="button button-outline copy" type="button" data-copy aria-label="${h("Copiar " + label)}">Copiar</button></div><pre tabindex="0"><code>${h(text.trim())}</code></pre></figure>`;
   const panel = (title, body) => `<div class="panel"><h3>${title}</h3>${body}</div>`;
   const explain = (asked, proof) => `<div class="grid">${panel("Requisito de la consigna", `<p>${asked}</p>`)}${panel("Evidencia de la demostración", `<p>${proof}</p>`)}</div>`;
@@ -83,7 +86,7 @@
         <p><strong>Datos simulados.</strong> Los registros representan inicios de sesión y validaciones MFA, cambios de permisos y accesos a recursos, conexiones de red permitidas o bloqueadas y alertas de actividad inusual. Los usuarios, los cinco equipos y las direcciones IP son ficticios.</p>
         <div class="hero-actions"><a class="button button-primary" href="#accesos">Preparar accesos <span aria-hidden="true">→</span></a>
         <a class="button button-outline" href="#requisitos">Lista de verificación</a>
-        ${url("../Plataforma-Seguridad/MANUAL.md", "Guía de implementación", "button button-outline")}</div></div>
+        ${guide("button button-outline")}</div></div>
         <div class="hero-plan"><h3>Pasos antes de iniciar</h3><ol>
         <li>Abrir el túnel SSH de Superset y una sesión SSH por cada VM.</li>
         <li>Mantener abierto el tablero <strong>Actividad por activo</strong> para observar el cambio tras la publicación del lote.</li>
@@ -99,7 +102,7 @@
       id: "requisitos", nav: "Lista de verificación", title: "Lista de verificación de la defensa", lead: "La lista reúne los 13 entregables del apartado 6 de la consigna. Cada casilla registra la demostración de un entregable.",
       html: `${checklist("ENT", ent)}
         <div class="section-block">${details("Matriz de los 12 requisitos técnicos", `<p>La matriz técnica registra el avance de sus 12 requisitos. El indicador superior registra el avance de los 13 entregables.</p>${checklist("REQ", req)}`)}</div>
-        <p class="source">${url("../proyecto%20Bigdata.pdf", "Consigna del proyecto (PDF)")} · ${file("docs/ALCANCE.md", "Alcance en GitHub")}.</p>`,
+        <p class="source">${localFiles ? url("../../proyecto%20Bigdata.pdf", "Consigna del proyecto (PDF)") + " · " : ""}${file("docs/ALCANCE.md", "Alcance del proyecto")}.</p>`,
     },
     {
       id: "accesos", nav: "Puertos y accesos", title: "Puertos y accesos de las tres VM", lead: "Milton aloja Superset, el coordinador de Trino y MinIO. El túnel SSH a Milton permite acceder a los cuatro tableros y a SQL Lab desde el equipo local.",
@@ -110,14 +113,14 @@
           <li>Volver a <strong>Session</strong>, guardar la configuración, seleccionar <strong>Open</strong> e iniciar sesión. Mantener PuTTY abierto durante la consulta de los servicios. Para agregar un puerto a una sesión activa, acceder a <strong>Change Settings → Connection → SSH → Tunnels</strong> y seleccionar <strong>Apply</strong>.</li>
         </ol>
         <div class="section-block">${grid(["Source port local","Destination en Milton","Enlace y uso","Usuario","Contraseña"], [
-          ["<code>18088</code>","<code>10.100.0.1:18088</code>", `${url(`${local}/sqllab/`, "SQL Lab")}<br>${dashboard(0)}`, "<code>admin</code>", url("../Accesos-privados/Superset.md", "Ficha privada de Superset")],
+          ["<code>18088</code>","<code>10.100.0.1:18088</code>", `${url(`${local}/sqllab/`, "SQL Lab")}<br>${dashboard(0)}`, "<code>admin</code>", privateFile("Superset.md", "Ficha privada de Superset")],
           ["<code>18080</code>","<code>10.100.0.1:18080</code>", url("http://127.0.0.1:18080/ui/", "Trino UI · monitor"), "<code>admin</code>", "<strong>Campo en blanco</strong>"],
-          ["<code>9001</code>","<code>172.18.0.14:9001</code>", url("http://127.0.0.1:9001/", "MinIO · consola web"), "<code>admin</code>", url("../Accesos-privados/MinIO.md", "Ficha privada de MinIO")],
+          ["<code>9001</code>","<code>172.18.0.14:9001</code>", url("http://127.0.0.1:9001/", "MinIO · consola web"), "<code>admin</code>", privateFile("MinIO.md", "Ficha privada de MinIO")],
           ["<code>19000</code>","<code>10.100.0.1:19000</code>", url("http://127.0.0.1:19000/minio/health/live", "MinIO · prueba de salud"), "—", "—"],
         ])}</div>
         <p><strong>Destination</strong> se escribe en formato <code>IP:puerto</code>. El navegador del equipo local utiliza <code>http://127.0.0.1:puerto/</code>. Desde las VM, WireGuard permite llegar a los puertos de servicio publicados en <code>10.100.0.1</code>.</p>
         <div class="link-list">${dashboardNames.map((_, i) => dashboard(i)).join("")}</div>
-        <p>Superset utiliza la cuenta <code>admin</code>. La contraseña consta en la ${url("../Accesos-privados/Superset.md", "ficha privada de Superset")}.</p>
+        <p>Superset utiliza la cuenta <code>admin</code>. La contraseña consta en la ${privateFile("Superset.md", "ficha privada de Superset")}.</p>
         <div class="section-block"><h3>Puertos por máquina</h3>
           ${grid(["VM","IP pública para SSH · TCP 22","IP privada en WireGuard","Servicios publicados en WireGuard · TCP"], vm.map(x => [
             `VM${x.n} · ${x.nombre}`, `<code>${x.login.split("@")[1]}</code>`, `<code>${x.ip}</code>`,
@@ -134,7 +137,7 @@
           ["Milton","HDFS NameNode","TCP 8020 para HDFS"],
         ])}<p>HDFS, YARN y Spark se comprueban con los <a href="#infra">comandos por VM</a> y las <a href="#spark">pruebas de Spark</a>. El acceso web a la consola de MinIO usa el reenvío SSH de la tabla. Los trabajadores de Trino se mantienen en la red de Docker.</p>`)}
         ${details("Verificación del túnel a Superset", `<p>Con el túnel abierto, la prueba de PowerShell devuelve <code>OK</code>. Si el enlace falla, verificar la conexión de PuTTY y la presencia del puerto <code>18088</code> en <strong>Forwarded ports</strong>.</p>${code("comprobar el túnel a Superset", "(Invoke-WebRequest http://127.0.0.1:18088/health).Content")}`)}
-        ${details("Acceso a la consola de MinIO", `<p>MinIO redirige la raíz de la API al puerto <code>9001</code>. Agregar el túnel de la consola en la sesión de Milton y abrir ${url("http://127.0.0.1:9001/", "MinIO Console")} directamente. En una sesión activa, el puerto se agrega en <strong>Change Settings → Connection → SSH → Tunnels</strong> y se confirma con <strong>Apply</strong>.</p><p>La cuenta para la defensa es <code>admin</code>. La ${url("../Accesos-privados/MinIO.md", "ficha privada de MinIO")} contiene la contraseña. La cuenta permite consultar los objetos del proyecto en <strong>Buckets → seguridad</strong>. La IP indicada corresponde al contenedor en ejecución. Si se recrea el contenedor, verificar la dirección del puente Docker desde la sesión SSH de Milton.</p>${code("comprobar la dirección de MinIO desde Milton", 'cd /opt/lake-seguridad/vm1\npid=$(sudo docker inspect -f \'{{.State.Pid}}\' "$(sudo docker compose ps -q minio)")\nsudo nsenter -t "$pid" -n ip -br -4 addr')}${code("abrir solo la consola de MinIO desde PowerShell", `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:9001:172.18.0.14:9001 ${vm[0].login}`)}`)}
+        ${details("Acceso a la consola de MinIO", `<p>MinIO redirige la raíz de la API al puerto <code>9001</code>. Agregar el túnel de la consola en la sesión de Milton y abrir ${url("http://127.0.0.1:9001/", "MinIO Console")} directamente. En una sesión activa, el puerto se agrega en <strong>Change Settings → Connection → SSH → Tunnels</strong> y se confirma con <strong>Apply</strong>.</p><p>La cuenta para la defensa es <code>admin</code>. La ${privateFile("MinIO.md", "ficha privada de MinIO")} contiene la contraseña. La cuenta permite consultar los objetos del proyecto en <strong>Buckets → seguridad</strong>. La IP indicada corresponde al contenedor en ejecución. Si se recrea el contenedor, verificar la dirección del puente Docker desde la sesión SSH de Milton.</p>${code("comprobar la dirección de MinIO desde Milton", 'cd /opt/lake-seguridad/vm1\npid=$(sudo docker inspect -f \'{{.State.Pid}}\' "$(sudo docker compose ps -q minio)")\nsudo nsenter -t "$pid" -n ip -br -4 addr')}${code("abrir solo la consola de MinIO desde PowerShell", `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:9001:172.18.0.14:9001 ${vm[0].login}`)}`)}
         ${details("Túneles SSH desde PowerShell", `<p>OpenSSH establece el túnel desde el equipo local. Cada comando corresponde a los servicios indicados.</p>${code("solo Superset", tunnel([18088]))}${code("Superset, Trino y API de MinIO", tunnel([18088,18080,19000]))}${code("solo Trino y API de MinIO si Superset ya está abierto", tunnel([18080,19000]))}`)}
         <div class="section-block"><h3>Sesiones SSH en terminales separadas</h3>
         ${vm.map(x => code(`SSH VM${x.n} · ${x.nombre}`, `ssh ${x.login}`)).join("")}</div>
@@ -251,7 +254,7 @@ sudo docker compose exec -T trino1 trino --catalog iceberg --schema seguridad \\
       html: `${explain("Informe de pruebas, manual de despliegue, repositorio organizado y defensa técnica.", "Los registros de SparkPi, las capturas antes y después, y el código de los tres nodos en GitHub.")}
         <div class="section-block">${grid(["Documento o evidencia","Qué contiene"], [
           [file("PRUEBAS.md", "Informe de pruebas"), "Resultados de HDFS, YARN y Kafka, conteos, consultas, tableros, rendimiento y recursos."],
-          [url("../Plataforma-Seguridad/MANUAL.md", "Guía de implementación"), "Despliegue por VM, comandos, resultados esperados y prueba en vivo."],
+          [guide(), "Despliegue por VM, comandos, resultados esperados y prueba en vivo."],
           [url(repo, "Repositorio GitHub"), "Código, Compose, configuraciones, consultas, manual y evidencias."],
           [file("evidencias/vivo-2026-12-03/sparkpi.txt", "Registro de SparkPi"), "Ejecución finalizada en YARN con SUCCEEDED."],
           [file("docs/FLUJO-TIEMPO-REAL.md", "Prueba del flujo continuo"), "Reconciliación de Kafka a Superset, tiempos y reinicio con el mismo punto de control."],
