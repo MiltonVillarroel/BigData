@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Defensa técnica · Big Data</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="consultas.js"></script>
+  <script defer src="contenido.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="bar">
+    <div class="bar-brand">
+      <button id="menu" class="icon-button" type="button" aria-label="Abrir menú de secciones"
+        aria-expanded="true" aria-controls="sidebar"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <a class="wordmark" href="#inicio"><span class="mark" aria-hidden="true">BD</span><span>Big Data</span></a>
+    </div>
+    <div class="bar-progress" aria-label="Progreso de la defensa">
+      <span id="progress-label">0 de 13 entregables</span>
+      <progress id="progress" value="0" max="13" aria-labelledby="progress-label">0 de 13</progress>
+    </div>
+    <a class="button button-outline bar-access" href="#accesos">Accesos <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <div class="layout" id="layout">
+    <button class="veil" id="veil" type="button" aria-label="Cerrar menú" hidden></button>
+    <aside class="sidebar" id="sidebar" aria-label="Menú de la defensa">
+      <p class="nav-title">Recorrido de defensa</p>
+      <nav id="secciones" aria-label="Secciones"></nav>
+    </aside>
+    <main id="contenido" tabindex="-1">
+      <div id="slides"></div>
+      <footer class="pager" aria-label="Navegación entre secciones">
+        <a id="anterior" class="button button-outline" href="#inicio"><span aria-hidden="true">←</span> Anterior</a>
+        <span id="folio" aria-live="polite"></span>
+        <a id="siguiente" class="button button-primary" href="#requisitos">Siguiente <span aria-hidden="true">→</span></a>
+      </footer>
+    </main>
+  </div>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <noscript>La lista de verificación y los bloques de comandos requieren JavaScript.</noscript>
+</body>
+</html>
