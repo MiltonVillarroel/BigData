@@ -1,0 +1,24 @@
+{
+  "tablero": "Actividad por activo",
+  "incremento": 30,
+  "recargas_manuales": 0,
+  "navegaciones_despues_de_abrir": 0,
+  "primera_respuesta": {
+    "utc": "2026-12-03T06:11:59.663Z",
+    "total": 100060
+  },
+  "respuesta_actualizada": {
+    "utc": "2026-12-03T06:12:28.640Z",
+    "total": 100090
+  },
+  "consultas_observadas": [
+    {
+      "utc": "2026-12-03T06:11:59.663Z",
+      "total": 100060
+    },
+    {
+      "utc": "2026-12-03T06:12:28.640Z",
+      "total": 100090
+    }
+  ]
+}

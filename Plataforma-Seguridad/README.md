@@ -16,6 +16,7 @@ El laboratorio abarca tres máquinas virtuales en Azure y un flujo analítico de
 - [Secuencia de instalación, despliegue y revisión](MANUAL.md)
 - [Informe de pruebas, rendimiento y recursos](PRUEBAS.md)
 - [Verificación en vivo de YARN y del flujo Kafka a Superset](docs/PRUEBA-EN-VIVO.md)
+- [Servicio continuo de Kafka a Superset y prueba de actualización automática](docs/FLUJO-TIEMPO-REAL.md)
 - [Consultas analíticas de Trino](sql/consultas.sql)
 - [Evidencias del ensayo](evidencias/)
 - [Alcance de la entrega académica](docs/ALCANCE.md)

@@ -27,7 +27,13 @@ bash scripts/yarn.sh
 
 ## 4. Datos y transformación
 
-`bash scripts/eventos.sh` crea el tópico con tres particiones y tres réplicas, carga los catálogos y publica 100.000 eventos en el tópico vacío. El productor usa el host como clave de partición y cuenta confirmaciones del broker. El consumidor Python de revisión usa un grupo independiente de Spark y registra los mensajes válidos y los descartes. El trabajo `bash scripts/procesar.sh` consume Kafka, materializa Bronze y Silver y publica las tablas Gold. Las dependencias de Maven quedan en la caché local de Ivy. La repetición del trabajo reutiliza los puntos de control.
+`bash scripts/eventos.sh` crea el tópico con tres particiones y tres réplicas, carga los catálogos y publica 100.000 eventos en el tópico vacío. El productor usa el host como clave de partición y cuenta confirmaciones del broker. El consumidor Python de revisión usa un grupo independiente de Spark y registra los mensajes válidos y los descartes. El servicio `spark-live` de VM1 consume los eventos automáticamente, materializa Bronze y Silver y publica las tablas Gold. Las dependencias de Maven quedan en la caché local de Ivy y el servicio reutiliza su punto de control al reiniciar.
+
+```bash
+cd /opt/lake-seguridad/vm1
+sudo docker compose ps spark-live
+sudo docker compose logs --since 10m spark-live
+```
 
 ## 5. Consultas, visualización y revisión
 
@@ -51,7 +57,7 @@ El script `scripts/verificar-nodo.sh` reúne el estado de los contenedores y los
 
 ## 6. Verificación de un lote nuevo
 
-La prueba en vivo toma una fotografía antes de la publicación y otra después de materializar el flujo. El script `apps/evidencia_flujo.py` consulta directamente los offsets de Kafka, los objetos de Bronze, las tablas de Trino y la API de Superset. La captura del segundo estado verifica que los incrementos coinciden; la misma prueba registra el resultado de los cuatro tableros.
+La prueba en vivo toma una fotografía antes de la publicación y otra después de materializar el flujo. El script `apps/evidencia_flujo.py` consulta directamente los offsets de Kafka, los objetos de Bronze, las tablas de Trino y la API de Superset. El tablero que permanece abierto renueva sus consultas cada 30 segundos. La segunda fotografía se toma cuando el tablero refleja el lote nuevo.
 
 ```bash
 cd /opt/lake-seguridad
@@ -60,9 +66,8 @@ set -a
 . vm1/.env
 set +a
 .venv/bin/python apps/evidencia_flujo.py evidencias/ensayo-nuevo/antes.json
-.venv/bin/python apps/productor_seguridad.py --servidores 10.100.0.1:29092 --cantidad 60
-bash scripts/procesar.sh
+.venv/bin/python apps/productor_seguridad.py --servidores 10.100.0.1:29092 --cantidad 30
 .venv/bin/python apps/evidencia_flujo.py evidencias/ensayo-nuevo/despues.json
 ```
 
-Cada captura utiliza un nombre nuevo y conserva las evidencias previas. El [informe de la verificación](docs/PRUEBA-EN-VIVO.md) presenta los resultados registrados el 3 de diciembre.
+Cada captura utiliza un nombre nuevo y conserva las evidencias previas. El [informe del flujo continuo](docs/FLUJO-TIEMPO-REAL.md) presenta su verificación y enlaza el registro del ensayo anterior para comparación.

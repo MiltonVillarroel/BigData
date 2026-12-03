@@ -9,3 +9,4 @@ La [carpeta Plataforma-Seguridad](Plataforma-Seguridad/) contiene los tres archi
 - [Manual de despliegue](Plataforma-Seguridad/MANUAL.md)
 - [Informe de pruebas y evidencias](Plataforma-Seguridad/PRUEBAS.md)
 - [Prueba en vivo de SparkPi y del recorrido Kafka–Superset](Plataforma-Seguridad/docs/PRUEBA-EN-VIVO.md)
+- [Actualización automática de Kafka a Superset](Plataforma-Seguridad/docs/FLUJO-TIEMPO-REAL.md)

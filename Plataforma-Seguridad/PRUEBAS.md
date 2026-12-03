@@ -65,6 +65,8 @@ Los archivos de evidencias registran CPU, memoria y espacio de disco en cada VM.
 
 La [prueba en vivo del 3 de diciembre](docs/PRUEBA-EN-VIVO.md) conserva un registro independiente de SparkPi sobre YARN y de la propagación de 60 eventos nuevos. Los recuentos anteriores corresponden a la corrida base de 100.000 eventos.
 
+El [ensayo del servicio continuo](docs/FLUJO-TIEMPO-REAL.md) incorpora otros 30 eventos y lleva el total a 100.090. Un navegador abierto recibe el total actualizado automáticamente, con evidencia de los recuentos y de la política de reinicio.
+
 | Requerimientos | Evidencia principal |
 |---|---|
 | REQ-01 a REQ-04 | Distribución en los tres Compose y diagrama de arquitectura |

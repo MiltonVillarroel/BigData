@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-03T06:11:06+00:00",
+  "kafka_offsets_iniciales": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+  },
+  "kafka_offsets_finales": {
+    "0": 20051,
+    "1": 60068,
+    "2": 19941
+  },
+  "kafka_eventos_disponibles": 100060,
+  "bronze": 100060,
+  "silver": 100060,
+  "gold_activos": 100060,
+  "gold_ventanas": 100060,
+  "superset": [
+    {
+      "slug": "seguridad-1",
+      "titulo": "Actividad por activo",
+      "filas": 5,
+      "refresh_segundos": 30,
+      "total": 100060
+    },
+    {
+      "slug": "seguridad-2",
+      "titulo": "Evolución de eventos por minuto",
+      "filas": 20,
+      "refresh_segundos": 30
+    },
+    {
+      "slug": "seguridad-3",
+      "titulo": "Autenticaciones fallidas",
+      "filas": 20,
+      "refresh_segundos": 30
+    },
+    {
+      "slug": "seguridad-4",
+      "titulo": "Bloqueos por origen",
+      "filas": 20,
+      "refresh_segundos": 30
+    }
+  ]
+}

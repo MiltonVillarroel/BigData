@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd /opt/lake-seguridad/vm1
+if sudo docker compose config --services | grep -qx spark-live; then
+  printf '%s\n' 'El servicio spark-live mantiene este catálogo. Consulte docker compose logs spark-live.' >&2
+  exit 1
+fi
 sudo docker compose exec -T spark /opt/spark/bin/spark-submit --master 'local[2]' --driver-memory 1100m \
   --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3,org.apache.hadoop:hadoop-aws:3.3.4,org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.7.2 \
   --conf spark.jars.ivy=/tmp/ivy --conf spark.jars.ivySettings=/apps/ivy.xml \

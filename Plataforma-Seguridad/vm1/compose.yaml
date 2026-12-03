@@ -102,7 +102,7 @@ services:
       - ../drivers/postgresql.jar:/opt/hive/lib/postgresql.jar:ro
       - ../hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./hive-site.privado.xml:/opt/hive/conf/hive-site.xml:ro
-  spark:
+  spark: &spark
     image: apache/spark:3.5.3
     hostname: spark
     user: "0:0"
@@ -119,6 +119,16 @@ services:
       - ../apps:/apps:ro
       - ../drivers/spark:/deps:ro
       - ../drivers/ivy:/tmp/ivy
+  spark-live:
+    <<: *spark
+    hostname: spark-live
+    entrypoint: ["/bin/bash", "/apps/iniciar-vivo.sh"]
+    stop_grace_period: 40s
+    depends_on: [k1, minio, metastore]
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
   superset:
     build: ../superset
     restart: unless-stopped

@@ -33,15 +33,18 @@ def contar_bronze():
         aws_secret_access_key=os.environ["S3_SECRET"], region_name="us-east-1",
     )
     contador = 0
-    for pagina in cliente.get_paginator("list_objects_v2").paginate(
-        Bucket=BUCKET, Prefix="bronze/eventos/part-"
-    ):
-        for objeto in pagina.get("Contents", []):
-            stream = cliente.get_object(Bucket=BUCKET, Key=objeto["Key"])["Body"]
-            try:
-                contador += sum(bool(linea) for linea in stream.iter_lines())
-            finally:
-                stream.close()
+    for prefijo in ("bronze/eventos/", "bronze/vivo/"):
+        for pagina in cliente.get_paginator("list_objects_v2").paginate(
+            Bucket=BUCKET, Prefix=prefijo
+        ):
+            for objeto in pagina.get("Contents", []):
+                if not objeto["Key"].rsplit("/", 1)[-1].startswith("part-"):
+                    continue
+                stream = cliente.get_object(Bucket=BUCKET, Key=objeto["Key"])["Body"]
+                try:
+                    contador += sum(bool(linea) for linea in stream.iter_lines())
+                finally:
+                    stream.close()
     return contador
 
 
@@ -84,12 +87,18 @@ def verificar_superset():
             grafico = llamar("GET", f"/api/v1/chart/{graficos[0]['id']}")["result"]
             contexto = grafico["query_context"]
             consulta = json.loads(contexto) if isinstance(contexto, str) else contexto
-            consulta["force"] = True
+            consulta["force"] = False
             resultado = llamar("POST", "/api/v1/chart/data", json=consulta)["result"][0]
             filas = resultado["data"]
             if resultado.get("status") != "success" or not filas:
                 raise RuntimeError(f"Tablero sin datos: {slug}")
-            fila = {"slug": slug, "titulo": tablero["dashboard_title"], "filas": len(filas)}
+            metadata = tablero.get("json_metadata") or tablero.get("metadata") or {}
+            if isinstance(metadata, str):
+                metadata = json.loads(metadata)
+            fila = {
+                "slug": slug, "titulo": tablero["dashboard_title"], "filas": len(filas),
+                "refresh_segundos": metadata.get("refresh_frequency"),
+            }
             if i == 1:
                 fila["total"] = sum(int(f["total"]) for f in filas)
             registros.append(fila)

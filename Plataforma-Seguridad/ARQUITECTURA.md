@@ -35,7 +35,7 @@ flowchart LR
 
 Bronze conserva los eventos originales en `s3a://seguridad/bronze/eventos`. Cada registro contiene un UUID, una marca temporal UTC, el tipo de evento, la acción, el resultado, la severidad y los identificadores ficticios del usuario y del activo. Las IP de origen y destino pertenecen a los bloques de documentación. El archivo `activos.csv` relaciona los cinco hosts con sus áreas. El archivo `severidades.json` asigna impactos ordinales de 1, 2 y 3 a la severidad baja, media y alta.
 
-Silver valida los campos obligatorios, convierte el tiempo del evento a timestamp y mantiene un estado de deduplicación por UUID con una tolerancia de 30 minutos. Un JOIN incorpora área e impacto. Los resultados se almacenan como Parquet con compresión Snappy bajo el catálogo Iceberg. El procesamiento por ventanas agrupa los eventos por minuto y severidad. La ejecución de Structured Streaming utiliza el disparador `availableNow`, que procesa los registros disponibles en microbatches y conserva los puntos de control para la siguiente ejecución.
+Silver valida los campos obligatorios y convierte el tiempo del evento a timestamp. Un JOIN incorpora área e impacto. Los resultados se almacenan como Parquet con compresión Snappy bajo el catálogo Iceberg. El servicio `spark-live` consulta Kafka cada diez segundos, conserva los nuevos registros de Bronze en `s3a://seguridad/bronze/vivo` e integra los eventos válidos de Silver con un `MERGE` por UUID. Gold se actualiza con los datos de Silver y agrupa los eventos por minuto y severidad. El [diseño del flujo continuo](docs/FLUJO-TIEMPO-REAL.md) describe su recuperación y la actualización de Superset.
 
 | Tabla Gold | Granularidad | Indicador |
 |---|---|---|

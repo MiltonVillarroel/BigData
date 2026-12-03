@@ -34,7 +34,11 @@ with app.app_context():
         chart.viz_type = grafico
         params={"viz_type":grafico,"datasource":str(ds.id)+"__table","x_axis":dimension,"groupby":[],"metrics":[metric],"row_limit":20,"show_legend":False,"adhoc_filters":[],"time_range":"No filter"}
         chart.params=json.dumps(params); chart.description=texto
-        orden = [[dimension,True]] if idx==2 else [[metric,False]]
+        chart.cache_timeout = -1
+        orden = [[dimension,False]] if idx==2 else [[metric,False]]
+        if idx == 2:
+            params["order_desc"] = True
+            chart.params = json.dumps(params)
         chart.query_context=json.dumps({"datasource":{"id":ds.id,"type":"table"},"force":False,"queries":[{"columns":[dimension],"metrics":[metric],"orderby":orden,"row_limit":20,"filters":[],"extras":{}}],"form_data":params,"result_format":"json","result_type":"full"})
         db.session.flush()
         slug="seguridad-"+str(idx)
@@ -44,6 +48,9 @@ with app.app_context():
             db.session.add(board)
         board.dashboard_title=titulo
         board.published=True; board.slices=[chart]; board.description=texto
+        metadata = json.loads(board.json_metadata or "{}")
+        metadata.update(refresh_frequency=30, timed_refresh_immune_slices=[])
+        board.json_metadata = json.dumps(metadata)
         key="CHART-"+str(chart.id)
         board.position_json=json.dumps({"DASHBOARD_VERSION_KEY":"v2","ROOT_ID":{"id":"ROOT_ID","type":"ROOT","children":["GRID_ID"]},"GRID_ID":{"id":"GRID_ID","type":"GRID","children":["ROW-1"],"parents":["ROOT_ID"]},"ROW-1":{"id":"ROW-1","type":"ROW","children":[key],"parents":["ROOT_ID","GRID_ID"],"meta":{"background":"BACKGROUND_TRANSPARENT"}} ,key:{"id":key,"type":"CHART","children":[],"parents":["ROOT_ID","GRID_ID","ROW-1"],"meta":{"chartId":chart.id,"width":12,"height":50,"sliceName":titulo}}})
         layout=json.loads(board.position_json)

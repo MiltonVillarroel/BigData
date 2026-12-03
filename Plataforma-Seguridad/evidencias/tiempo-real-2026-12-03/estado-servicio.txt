@@ -1,0 +1,8 @@
+politica=unless-stopped
+antes_del_reinicio
+spark-live-1  | FLUJO_VIVO_INICIADO 4fa256ea-60c2-493e-9454-8b21ef52fa8c offsets_historicos={"seguridad.eventos": {"0": 20051, "1": 60068, "2": 19941}}
+spark-live-1  | LOTE_VIVO {"lote": 1, "kafka": 30, "silver_acumulado": 100090, "utc": "2026-12-03T06:12:25+00:00"}
+despues_del_reinicio
+spark-live-1  | FLUJO_VIVO_INICIADO 4fa256ea-60c2-493e-9454-8b21ef52fa8c offsets_historicos={"seguridad.eventos": {"0": 20051, "1": 60068, "2": 19941}}
+spark-live Up 2 minutes
+silver_sin_duplicacion=100090
