@@ -1,0 +1,48 @@
+Live datanodes (3):
+Hostname: dn1
+Hostname: dn3
+Hostname: dn2
+FSCK started by hadoop (auth:SIMPLE) from /10.240.40.17 for path /user/hadoop/seguridad/prueba.txt at Wed Dec 02 23:48:49 UTC 2026
+
+/user/hadoop/seguridad/prueba.txt 35 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1826327878-10.240.40.17-1796254903349:blk_1073741825_1001 len=35 Live_repl=3  [DatanodeInfoWithStorage[10.240.40.7:9866,DS-fedbba5c-a097-4a71-ba3f-318bac42cd96,DISK], DatanodeInfoWithStorage[10.240.40.20:9866,DS-a2fef288-a547-46a0-a53d-d13a622e9189,DISK], DatanodeInfoWithStorage[10.240.40.25:9866,DS-f4d79f13-e19d-4e17-b3c5-2737bc2328d5,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	35 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 35 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 02 23:48:49 UTC 2026 in 1 milliseconds
+
+
+The filesystem under path '/user/hadoop/seguridad/prueba.txt' is HEALTHY

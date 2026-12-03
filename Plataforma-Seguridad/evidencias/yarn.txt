@@ -1,0 +1,26 @@
+2026-12-02 23:48:50 INFO  DefaultNoHARMFailoverProxyProvider:64 - Connecting to ResourceManager at rm/10.240.40.18:8032
+2026-12-02 23:48:51 INFO  Configuration:2854 - resource-types.xml not found
+2026-12-02 23:48:51 INFO  ResourceUtils:476 - Unable to find 'resource-types.xml'.
+Application Report :
+	Application-Id : application_1796254915582_0001
+	Application-Name : Spark Pi
+	Application-Type : SPARK
+	User : hadoop
+	Queue : default
+	Application Priority : 0
+	Start-Time : 1796255106301
+	Finish-Time : 1796255155341
+	Progress : 100%
+	State : FINISHED
+	Final-State : SUCCEEDED
+	Tracking-URL : N/A
+	RPC Port : -1
+	AM Host : 10.240.40.2
+	Aggregate Resource Allocation : 77436 MB-seconds, 74 vcore-seconds
+	Aggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds
+	Log Aggregation Status : DISABLED
+	Diagnostics :
+	Unmanaged Application : false
+	Application Node Label Expression : <Not set>
+	AM container Node Label Expression : <DEFAULT_PARTITION>
+	TimeoutType : LIFETIME	ExpiryTime : UNLIMITED	RemainingTime : -1seconds

@@ -1,0 +1,9 @@
+60 eventos confirmados en seguridad.eventos.
+real	0m2.161s
+FILAS silver_eventos 100060
+FILAS actividad_host 5
+FILAS alertas_tipo 7
+FILAS fallos_usuario 200
+FILAS origenes_bloqueados 254
+FILAS resumen_minuto 54
+real	1m2.823s

@@ -1,0 +1,9 @@
+[Unit]
+Description=Proteccion de puertos del transporte Big Data
+Before=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/proteger-malla-bigdata
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

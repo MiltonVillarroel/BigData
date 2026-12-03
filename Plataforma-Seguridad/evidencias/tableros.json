@@ -1,0 +1,26 @@
+[
+  {
+    "titulo": "Actividad por activo",
+    "slug": "seguridad-1",
+    "grafico": 1,
+    "filas": 5
+  },
+  {
+    "titulo": "Evolución de eventos por minuto",
+    "slug": "seguridad-2",
+    "grafico": 5,
+    "filas": 11
+  },
+  {
+    "titulo": "Autenticaciones fallidas",
+    "slug": "seguridad-3",
+    "grafico": 3,
+    "filas": 20
+  },
+  {
+    "titulo": "Bloqueos por origen",
+    "slug": "seguridad-4",
+    "grafico": 4,
+    "filas": 20
+  }
+]

@@ -1,0 +1,4 @@
+boto3==1.44.18
+kafka-python==3.0.13
+requests==2.34.2
+trino==0.340.0

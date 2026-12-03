@@ -1,0 +1,57 @@
+name: seguridad-vm2
+x-hadoop: &hadoop
+  image: apache/hadoop:3.3.6
+  restart: unless-stopped
+  entrypoint: ["/bin/bash", "-ec"]
+  environment:
+    HADOOP_CONF_DIR: /etc/lab-hadoop
+    HADOOP_HEAPSIZE_MAX: "256"
+  volumes:
+    - ../hadoop:/etc/lab-hadoop:ro
+services:
+  dn2:
+    <<: *hadoop
+    hostname: dn2
+    volumes:
+      - ../hadoop:/etc/lab-hadoop:ro
+      - ../datos/dn:/data
+    command: ["exec hdfs datanode"]
+  nm2:
+    <<: *hadoop
+    hostname: nm2
+    command: ["exec yarn nodemanager"]
+  k2:
+    image: apache/kafka:3.9.1
+    hostname: k2
+    restart: unless-stopped
+    ports: ["10.100.0.2:29092:29092"]
+    volumes: ["../datos/kafka:/var/lib/kafka/data"]
+    environment:
+      CLUSTER_ID: "${KRAFT_ID:?Falta el ID del cluster}"
+      KAFKA_NODE_ID: "2"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@k1:9093,2@k2:9093,3@k3:9093
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,VPN://:29092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://k2:9092,VPN://10.100.0.2:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT,VPN:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "3"
+      KAFKA_DEFAULT_REPLICATION_FACTOR: "3"
+      KAFKA_MIN_INSYNC_REPLICAS: "2"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: -Xms192m -Xmx384m
+  trino2:
+    image: trinodb/trino:455
+    hostname: trino2
+    restart: unless-stopped
+    env_file: [.env]
+    volumes:
+      - ./trino.properties:/etc/trino/config.properties:ro
+      - ../trino/jvm.config:/etc/trino/jvm.config:ro
+      - ../trino/iceberg.properties:/etc/trino/catalog/iceberg.properties:ro
+networks:
+  default:
+    external: true
+    name: lake-seguridad-red

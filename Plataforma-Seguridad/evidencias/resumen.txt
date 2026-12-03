@@ -1,0 +1,13 @@
+100000 eventos confirmados en seguridad.eventos.
+real	6m35.609s
+Escuchando seguridad.eventos con el grupo revision-primera.
+Válidos: 30. Descartados: 0.
+FILAS silver_eventos 100000
+FILAS actividad_host 5
+FILAS alertas_tipo 7
+FILAS fallos_usuario 200
+FILAS origenes_bloqueados 254
+FILAS resumen_minuto 33
+real	1m6.975s
+BRONZE_LINEAS 100000
+TRINO_SILVER_GOLD_ACTIVOS_GOLD_VENTANAS 100000 100000 100000

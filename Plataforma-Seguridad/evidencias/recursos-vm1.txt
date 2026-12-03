@@ -1,0 +1,28 @@
+2026-12-03T04:07:18Z
+dn1 Up 4 hours
+k1 Up 4 hours
+metastore Up About a minute
+minio Up 4 hours
+nm1 Up 4 hours
+nn Up 4 hours
+postgres Up About a minute
+rm Up 4 hours
+spark Up 4 hours
+superset Up 4 hours (healthy)
+trino1 Up 4 hours (healthy)
+Filesystem     1048576-blocks  Used Available Capacity Mounted on
+/dev/root               28692 22535      6141      79% /
+               total        used        free      shared  buff/cache   available
+Mem:           15984        4437        5371          21        6544       11547
+Swap:              0           0           0
+seguridad-vm1-dn1-1 0.08% 223.8MiB / 15.61GiB
+seguridad-vm1-k1-1 1.11% 655.5MiB / 15.61GiB
+seguridad-vm1-metastore-1 4.15% 533.3MiB / 15.61GiB
+seguridad-vm1-minio-1 0.24% 391.2MiB / 15.61GiB
+seguridad-vm1-nm1-1 0.15% 261MiB / 15.61GiB
+seguridad-vm1-nn-1 0.17% 237.2MiB / 15.61GiB
+seguridad-vm1-postgres-1 0.45% 69.56MiB / 15.61GiB
+seguridad-vm1-rm-1 0.41% 333MiB / 15.61GiB
+seguridad-vm1-spark-1 0.00% 146.3MiB / 15.61GiB
+seguridad-vm1-superset-1 86.87% 574.6MiB / 15.61GiB
+seguridad-vm1-trino1-1 120.47% 867.6MiB / 15.61GiB

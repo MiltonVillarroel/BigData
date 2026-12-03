@@ -1,0 +1,12 @@
+.env
+.docente
+hive-site.privado.xml
+.env.*
+*.pem
+*.key
+.venv/
+datos/
+drivers/
+__pycache__/
+*.log
+*.upload

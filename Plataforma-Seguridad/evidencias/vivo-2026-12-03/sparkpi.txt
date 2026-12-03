@@ -1,0 +1,7 @@
+inicio_utc=2026-12-03T05:57:47Z
+	Application-Id : application_1796257281125_0001
+	State : FINISHED
+	Final-State : SUCCEEDED
+Pi is roughly 3.1398985664976107
+real	1m58.675s
+fin_utc=2026-12-03T05:59:46Z

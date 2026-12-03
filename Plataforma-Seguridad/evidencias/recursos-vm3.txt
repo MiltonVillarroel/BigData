@@ -1,0 +1,14 @@
+2026-12-03T04:07:18Z
+dn3 Up 4 hours
+k3 Up 4 hours
+nm3 Up 4 hours
+trino3 Up 4 hours (healthy)
+Filesystem     1048576-blocks  Used Available Capacity Mounted on
+/dev/root               28692  8295     20381      29% /
+               total        used        free      shared  buff/cache   available
+Mem:            7881        2363         171           4        5665        5517
+Swap:              0           0           0
+seguridad-vm3-dn3-1 0.11% 167.4MiB / 7.697GiB
+seguridad-vm3-k3-1 0.97% 498.1MiB / 7.697GiB
+seguridad-vm3-nm3-1 0.15% 245.7MiB / 7.697GiB
+seguridad-vm3-trino3-1 26.46% 773.2MiB / 7.697GiB
