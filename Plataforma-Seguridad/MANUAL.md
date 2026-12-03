@@ -8,7 +8,7 @@ El script `scripts/red.sh` recibe el número del nodo. La ejecución comienza en
 
 ## 2. Configuración por nodo
 
-`scripts/entorno-vm1.sh` genera el identificador del clúster Kafka, los secretos del catálogo y del almacenamiento, y la credencial docente de Superset. El archivo `vm1/.env` y la credencial `vm1/.docente` tienen acceso local restringido. Los archivos `vm2/.env` y `vm3/.env` reciben únicamente `KRAFT_ID` y `S3_SECRET` del gestor por SSH. La identidad KRaft se conserva entre reinicios.
+`scripts/entorno-vm1.sh` genera el identificador del clúster Kafka, los secretos del catálogo y del almacenamiento, y la credencial técnica que usan las comprobaciones de Superset. El archivo `vm1/.env` y las credenciales `vm1/.docente` y `vm1/.admin` tienen acceso local restringido. Los archivos `vm2/.env` y `vm3/.env` reciben únicamente `KRAFT_ID` y `S3_SECRET` del gestor por SSH. La identidad KRaft se conserva entre reinicios.
 
 `scripts/preparar-nodo.sh 1`, `scripts/preparar-nodo.sh 2` y `scripts/preparar-nodo.sh 3` describen la preparación de cada VM. La sesión Bash recupera las configuraciones de referencia desde la imagen Hadoop, prepara la propiedad de los volúmenes y valida el modelo Compose. En Milton también incorpora el controlador JDBC de PostgreSQL, el entorno Python y las dependencias del laboratorio. El script genera un archivo privado para la conexión JDBC de Hive Metastore y lo monta como configuración de solo lectura. La base `metastore_lab` se inicializa al crear el volumen PostgreSQL. En la actualización del primer ensayo se crea en el volumen existente y conserva la base anterior. Los comandos de administración se ejecutan desde el directorio de la VM correspondiente.
 
@@ -37,7 +37,7 @@ sudo docker compose logs --since 10m spark-live
 
 ## 5. Consultas, visualización y revisión
 
-Las diez consultas documentadas se encuentran en `sql/consultas.sql`. Los tableros se registran con `superset/tableros.py` una vez que existen las tablas Gold. La inicialización de Superset incluye la migración de metadatos, la creación de la cuenta docente y el registro de permisos. La cuenta del laboratorio es `docente` y su contraseña queda en el archivo privado de VM1. La aplicación se encuentra en `http://10.100.0.1:18088` dentro de la malla. Una sesión SSH con reenvío local permite la revisión en `http://127.0.0.1:18088` desde el equipo docente. Los datos de acceso al servidor se coordinan por un canal privado.
+Las diez consultas documentadas se encuentran en `sql/consultas.sql`. Los tableros se registran con `superset/tableros.py` una vez que existen las tablas Gold. La inicialización de Superset incluye la migración de metadatos, la preparación de las cuentas y el registro de permisos. Para la defensa, el equipo utiliza `admin`. La ficha privada de la presentación contiene su contraseña, que también se conserva en `vm1/.admin`. La cuenta técnica `docente` se usa en los scripts de verificación. La aplicación se encuentra en `http://10.100.0.1:18088` dentro de la malla. Una sesión SSH con reenvío local permite abrir `http://127.0.0.1:18088` desde el equipo de la defensa.
 
 ```bash
 ssh -N -L 127.0.0.1:18088:10.100.0.1:18088 USUARIO_SSH@IP_PUBLICA_MILTON
@@ -50,8 +50,11 @@ sudo docker compose exec -T superset superset fab create-admin --username docent
 sudo docker compose exec -T superset superset init
 sudo docker compose exec -T superset python - < ../superset/tableros.py
 cd ..
+python3 apps/cuenta_superset.py
 .venv/bin/python apps/validar.py
 ```
+
+El script `apps/cuenta_superset.py` solicita la contraseña de `admin` en privado y verifica el acceso. Docker Compose conserva la configuración del servicio y su volumen de metadatos. La contraseña de inicio de sesión se gestiona en Superset.
 
 El script `scripts/verificar-nodo.sh` reúne el estado de los contenedores y los recursos de cada máquina. En VM1 también consulta HDFS, YARN, Kafka y Trino. Las URL internas utilizan la red privada del laboratorio. El informe de pruebas identifica el estado observado y el alcance de la demostración técnica.
 

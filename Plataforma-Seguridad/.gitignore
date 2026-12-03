@@ -1,5 +1,7 @@
 .env
 .docente
+.admin
+.admin.*
 hive-site.privado.xml
 .env.*
 *.pem
